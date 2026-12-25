@@ -168,13 +168,13 @@ export default function ListItem(props) {
     }
 
     return (
-      <View style={[styles.listContent, style]}>
-        <TouchableOpacity onPress={onPress}>
+      <TouchableOpacity style={[styles.listContent, style]} onPress={onPress}>
+        <View>
           <Image source={{uri: image}} style={styles.listImage} />
           <Tag status style={styles.listTagStatus}>
             {t(status)}
           </Tag>
-        </TouchableOpacity>
+        </View>
         <View style={styles.listContentRight}>
           <Text headline semibold grayColor>
             {subtitle}
@@ -218,7 +218,7 @@ export default function ListItem(props) {
             />
           )}
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 

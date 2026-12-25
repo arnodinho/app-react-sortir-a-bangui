@@ -5,6 +5,7 @@ import {
   View,
   Animated,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import MapView, {PROVIDER_GOOGLE, Marker} from 'react-native-maps';
 import {BaseStyle, BaseColor, useTheme} from '@config';
@@ -864,7 +865,10 @@ export default function List({navigation, route}) {
   const renderMapView = () => {
     return (
       <View style={{flex: 1}}>
-        <MapView provider={PROVIDER_GOOGLE} style={styles.map} region={region}>
+        <MapView
+          provider={Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined}
+          style={styles.map}
+          region={region}>
           {screen?.list?.map?.((item, index) => {
             const coordinate = coordinateOf(item);
             if (!coordinate) {
