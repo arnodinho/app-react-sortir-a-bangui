@@ -1,0 +1,23 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "production": {
+      "distribution": "store",
+      "node": "24.22.3",
+      "ios": {
+        "image": "macos-tahoe-26.5-xcode-26.6",
+        "scheme": "SortirABangui",
+        "buildConfiguration": "Release"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "1606544116"
+      }
+    }
+  }
+}
