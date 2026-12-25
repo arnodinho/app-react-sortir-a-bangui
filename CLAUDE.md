@@ -41,7 +41,8 @@ WordPress-backed listing/booking app, based on the "Listar" PassionUI template, 
   blocking (App Store guideline 1.2): `sab/v1/reports` (events/comments → private post type
   `sab_report`, menu "Signalements" in wp-admin, + e-mail to the admin; nothing is hidden
   automatically) and `sab/v1/blocks` (usermeta `_sab_blocked_user`; blocked users' comments and
-  events are removed from the API responses of the blocker only). In the app: `utils/useReport.js`
+  events are removed from the API responses of the blocker only). It also strips the authors' e-mail,
+  IP and user agent from the public `listar/v1/comments` (Listar returns them raw). In the app: `utils/useReport.js`
   → `Report` screen, and `BlockedUsers` (Profile); the `moderation` reducer only hides content
   already loaded. Report reasons are listed in both the plugin and `screens/Report`: keep in sync.
   The Listar plugin itself won't be updated anymore

@@ -3,7 +3,7 @@
  * Plugin Name: Sortir à Bangui – Signalement et blocage
  * Description: Signaler un avis ou un événement, bloquer un utilisateur (exigé par l'App Store,
  *              règle 1.2 « contenu généré par les utilisateurs »).
- * Version:     1.0.0
+ * Version:     1.0.1
  *
  * Installation : copier ce fichier dans wp-content/mu-plugins/ (chargé automatiquement).
  *
@@ -265,18 +265,33 @@ function sab_blocks_remove(WP_REST_Request $request)
     return ['success' => true];
 }
 
-// Avis : retirer ceux des utilisateurs bloqués de la réponse de Listar. La note moyenne ne change pas.
+// Réponse de listar/v1/comments (publique). Pour tous : retirer l'e-mail, l'adresse IP et le navigateur
+// des auteurs, que Listar renvoie tels quels. Pour celui qui bloque : retirer les avis des utilisateurs
+// bloqués (la note moyenne ne change pas).
 add_filter('rest_post_dispatch', function ($response, $server, $request) {
-    if ($request->get_route() !== '/listar/v1/comments' || !$response instanceof WP_REST_Response) {
+    // WordPress ignore la casse des routes : la comparaison aussi.
+    if (strcasecmp(untrailingslashit($request->get_route()), '/listar/v1/comments') !== 0
+        || !$response instanceof WP_REST_Response) {
+        return $response;
+    }
+    $data = $response->get_data();
+    if (empty($data['data']) || !is_array($data['data'])) {
         return $response;
     }
     $blocked = sab_blocked_user_ids(get_current_user_id());
-    $data    = $response->get_data();
-    if ($blocked && !empty($data['data']) && is_array($data['data'])) {
-        $data['data'] = array_values(array_filter($data['data'], function ($comment) use ($blocked) {
-            return !in_array((int) ((array) $comment)['user_id'], $blocked, true);
-        }));
-        $response->set_data($data);
+    $rows    = [];
+    foreach ($data['data'] as $comment) {
+        // Copie en tableau : ne pas modifier les objets WP_Comment, gardés en cache par WordPress.
+        $row = is_object($comment) ? get_object_vars($comment) : $comment;
+        if (is_array($row)) {
+            if (in_array((int) ($row['user_id'] ?? 0), $blocked, true)) {
+                continue;
+            }
+            unset($row['comment_author_email'], $row['comment_author_IP'], $row['comment_agent']);
+        }
+        $rows[] = $row;
     }
+    $data['data'] = $rows;
+    $response->set_data($data);
     return $response;
 }, 10, 3);
