@@ -6,6 +6,7 @@ import * as productActions from './product';
 import * as listActions from './list';
 import * as searchActions from './search';
 import * as eventActions from './event';
+import * as moderationActions from './moderation';
 
 export {
   authActions,
@@ -16,4 +17,5 @@ export {
   listActions,
   searchActions,
   eventActions,
+  moderationActions,
 };

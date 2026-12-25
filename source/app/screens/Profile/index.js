@@ -89,6 +89,23 @@ export default function Profile({navigation}) {
               {borderBottomColor: colors.border, borderBottomWidth: 1},
             ]}
             onPress={() => {
+              navigation.navigate('BlockedUsers');
+            }}>
+            <Text body1>{t('blocked_users')}</Text>
+            <Icon
+              name="angle-right"
+              size={18}
+              color={colors.primary}
+              style={{marginLeft: 5}}
+              enableRTL={true}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.profileItem,
+              {borderBottomColor: colors.border, borderBottomWidth: 1},
+            ]}
+            onPress={() => {
               navigation.navigate('AboutUs');
             }}>
             <Text body1>A propos de nous</Text>

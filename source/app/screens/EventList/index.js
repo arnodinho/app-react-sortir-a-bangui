@@ -13,7 +13,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BaseStyle, BaseColor, useTheme} from '@config';
 import {Header, SafeAreaView, Icon, Text, EventCard} from '@components';
 import {eventActions} from '@actions';
-import {userSelect} from '@selectors';
+import {userSelect, blockedIdsSelect} from '@selectors';
 
 const PER_PAGE = 20;
 const SCOPES = ['upcoming', 'past'];
@@ -27,6 +27,7 @@ export default function EventList({navigation}) {
   const insets = useSafeAreaInsets();
 
   const [scope, setScope] = useState('upcoming');
+  const blockedIds = useSelector(blockedIdsSelect);
   const [list, setList] = useState(null);
   const [pagination, setPagination] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
@@ -156,7 +157,9 @@ export default function EventList({navigation}) {
         {renderTabs()}
         <FlatList
           contentContainerStyle={styles.content}
-          data={list ?? [1, 2, 3]}
+          data={
+            list?.filter(item => !blockedIds.includes(item.authorId)) ?? [1, 2, 3]
+          }
           keyExtractor={(item, index) => (list ? item.id : `loading${index}`)}
           refreshControl={
             <RefreshControl

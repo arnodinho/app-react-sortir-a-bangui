@@ -30,7 +30,7 @@ import * as Utils from '@utils';
 import styles from './styles';
 import PagerView from 'react-native-pager-view';
 import {useSelector, useDispatch} from 'react-redux';
-import {homeSelect, settingSelect, userSelect} from '@selectors';
+import {homeSelect, settingSelect, userSelect, blockedIdsSelect} from '@selectors';
 import {wishListActions, eventActions} from '@actions';
 import {useTranslation} from 'react-i18next';
 import {FilterModel} from '@models';
@@ -49,7 +49,10 @@ export default function Home({navigation}) {
   const marginTopBanner = heightImageBanner - heightHeader + 10;
   const bannerPagerRef = useRef(null);
   const [bannerIndex, setBannerIndex] = useState(0);
-  const [events, setEvents] = useState(null);
+  const [allEvents, setEvents] = useState(null);
+  const blockedIds = useSelector(blockedIdsSelect);
+  const events =
+    allEvents?.filter(item => !blockedIds.includes(item.authorId)) ?? null;
 
   // Next events for the Agenda section (cached first page: may arrive twice).
   useEffect(() => {

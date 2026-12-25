@@ -32,6 +32,8 @@ import ChangeLanguage from '@screens/ChangeLanguage';
 import ProductDetail from '@screens/ProductDetail';
 import AddPlace from '@screens/AddPlace';
 import EventList from '@screens/EventList';
+import Report from '@screens/Report';
+import BlockedUsers from '@screens/BlockedUsers';
 import EventDetail from '@screens/EventDetail';
 import AddEvent from '@screens/AddEvent';
 import {NotificationModel} from '@models';
@@ -106,6 +108,8 @@ export default function Main({navigation}) {
       <MainStack.Screen name="EventList" component={EventList} />
       <MainStack.Screen name="EventDetail" component={EventDetail} />
       <MainStack.Screen name="AddEvent" component={AddEvent} />
+      <MainStack.Screen name="Report" component={Report} />
+      <MainStack.Screen name="BlockedUsers" component={BlockedUsers} />
     </MainStack.Navigator>
   );
 }

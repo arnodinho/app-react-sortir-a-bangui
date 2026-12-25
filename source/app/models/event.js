@@ -63,6 +63,7 @@ export default class EventModel {
     this.website = json?.website;
     this.link = json?.link;
     this.placeId = json?.place_id?.toString();
+    this.authorId = (json?.author?.id ?? json?.author_id)?.toString();
     this.authorName = json?.author?.name;
     this.image = json?.image ? new ImageModel(json.image) : null;
     this.gallery = (json?.galleries ?? []).map(item => new ImageModel(item));

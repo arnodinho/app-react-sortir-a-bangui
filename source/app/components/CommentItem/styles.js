@@ -28,5 +28,12 @@ export default StyleSheet.create({
     marginTop: 5,
     flexDirection: 'row',
   },
+  report: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    marginTop: 8,
+  },
+  reportText: {marginLeft: 5},
   starRow: {flexDirection: 'row', marginBottom: 10},
 });

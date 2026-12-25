@@ -9,7 +9,7 @@ import {
   Share,
   StyleSheet,
 } from 'react-native';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import PagerView from 'react-native-pager-view';
 import MapView, {PROVIDER_GOOGLE, Marker} from 'react-native-maps';
@@ -30,6 +30,8 @@ import {
   PaginationDots,
 } from '@components';
 import {eventActions} from '@actions';
+import {userSelect} from '@selectors';
+import useReport from '@utils/useReport';
 import {eventDateRange} from '@utils/eventDate';
 import {eventInstant} from '@models/event';
 import {addEventToCalendar} from 'sab-calendar';
@@ -38,6 +40,8 @@ export default function EventDetail({navigation, route}) {
   const {colors} = useTheme();
   const {t, i18n} = useTranslation();
   const dispatch = useDispatch();
+  const user = useSelector(userSelect);
+  const openReport = useReport(navigation);
   const id = route.params?.id;
 
   const [event, setEvent] = useState(null);
@@ -296,6 +300,25 @@ export default function EventDetail({navigation, route}) {
             {t('see_place')}
           </Button>
         )}
+
+        {!(user && event.authorId === String(user.id)) && (
+          <TouchableOpacity
+            accessibilityRole="button"
+            style={styles.report}
+            onPress={() =>
+              openReport({
+                type: 'event',
+                id: event.id,
+                authorId: event.authorId,
+                authorName: event.authorName,
+              })
+            }>
+            <Icon name="flag" size={14} color={BaseColor.grayColor} />
+            <Text footnote grayColor style={styles.reportText}>
+              {t('report_event')}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
     </ScrollView>
   );
@@ -367,4 +390,12 @@ const styles = StyleSheet.create({
   map: {width: '100%', height: '100%'},
   directions: {marginTop: 15},
   buttonIcon: {marginRight: 8},
+  report: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 25,
+    paddingVertical: 10,
+  },
+  reportText: {marginLeft: 8},
 });

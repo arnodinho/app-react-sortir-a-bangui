@@ -12,7 +12,7 @@ import rootSagas from '@sagas';
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  blacklist: ['home', 'wishlist', 'list'],
+  blacklist: ['home', 'wishlist', 'list', 'moderation'],
   timeout: 100000,
 };
 const sagaMiddleware = createSagaMiddleware();

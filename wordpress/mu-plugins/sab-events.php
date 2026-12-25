@@ -3,7 +3,7 @@
  * Plugin Name: Sortir à Bangui – Agenda (événements)
  * Description: Type de contenu « sab_event » + API REST sab/v1/events utilisée par l'onglet
  *              Agenda de l'application mobile (liste, détail, proposition d'un événement).
- * Version:     0.2.4
+ * Version:     0.3.0
  *
  * Installation : copier ce fichier dans wp-content/mu-plugins/ (chargé automatiquement).
  *
@@ -426,6 +426,8 @@ function sab_event_to_array(WP_Post $post, $detail = false)
         'price'      => $meta('sab_event_price'),
         'image'      => $thumbnail ? sab_event_image($thumbnail) : null,
         'link'       => get_permalink($post),
+        // Pour masquer aussitôt, côté app, les événements d'un utilisateur bloqué.
+        'author_id'  => (int) $post->post_author,
     ];
 
     if ($detail) {
@@ -439,6 +441,12 @@ function sab_event_to_array(WP_Post $post, $detail = false)
     }
 
     return $data;
+}
+
+/** Auteurs bloqués par l'utilisateur courant (sab-moderation.php). */
+function sab_event_blocked_authors()
+{
+    return function_exists('sab_blocked_user_ids') ? sab_blocked_user_ids(get_current_user_id()) : [];
 }
 
 /* -------------------------------------------------------------------------
@@ -510,6 +518,9 @@ function sab_event_rest_list(WP_REST_Request $request)
                 ],
             ],
     ];
+    if ($blocked = sab_event_blocked_authors()) {
+        $args['author__not_in'] = $blocked;
+    }
     if (!empty($request['s'])) {
         $args['s'] = sanitize_text_field($request['s']);
     }
@@ -536,7 +547,8 @@ function sab_event_rest_view(WP_REST_Request $request)
     $visible = $post && $post->post_type === SAB_EVENT_POST_TYPE
         && ($post->post_status === 'publish'
             // L'auteur peut voir son événement en attente de validation.
-            || (is_user_logged_in() && (int) $post->post_author === get_current_user_id()));
+            || (is_user_logged_in() && (int) $post->post_author === get_current_user_id()))
+        && !in_array((int) $post->post_author, sab_event_blocked_authors(), true);
     if (!$visible) {
         return new WP_Error('sab_event_not_found', 'Événement introuvable.', ['status' => 404]);
     }

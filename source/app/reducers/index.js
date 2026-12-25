@@ -6,6 +6,7 @@ import wishlistReducer from './wishlist';
 import homeReducer from './home';
 import listReducer from './list';
 import searchReducer from './search';
+import moderationReducer from './moderation';
 
 export default combineReducers({
   auth: authReducer,
@@ -15,4 +16,5 @@ export default combineReducers({
   home: homeReducer,
   list: listReducer,
   search: searchReducer,
+  moderation: moderationReducer,
 });

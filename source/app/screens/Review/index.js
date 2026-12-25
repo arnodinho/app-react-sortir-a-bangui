@@ -20,13 +20,16 @@ import styles from './styles';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
 import {productActions} from '@actions';
-import {userSelect} from '@selectors';
+import {userSelect, blockedIdsSelect} from '@selectors';
+import useReport from '@utils/useReport';
 
 export default function Review({navigation, route}) {
   const {colors} = useTheme();
   const {t} = useTranslation();
   const dispatch = useDispatch();
   const user = useSelector(userSelect);
+  const blockedIds = useSelector(blockedIdsSelect);
+  const openReport = useReport(navigation);
 
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -125,7 +128,9 @@ export default function Review({navigation, route}) {
             onRefresh={onRefresh}
           />
         }
-        data={data?.list ?? []}
+        data={(data?.list ?? []).filter(
+          item => !blockedIds.includes(item.authorId),
+        )}
         keyExtractor={(item, index) => item.id.toString()}
         ListHeaderComponent={() => (
           <RateDetail
@@ -143,6 +148,17 @@ export default function Review({navigation, route}) {
             rate={item.rate}
             date={item.date}
             comment={item.content}
+            onReport={
+              user && item.authorId === String(user.id)
+                ? undefined
+                : () =>
+                    openReport({
+                      type: 'comment',
+                      id: item.id,
+                      authorId: item.authorId,
+                      authorName: item.author,
+                    })
+            }
           />
         )}
       />
