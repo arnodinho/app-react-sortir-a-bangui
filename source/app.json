@@ -1,4 +1,8 @@
 {
   "name": "SortirABangui",
-  "displayName": "SortirABangui"
+  "displayName": "SortirABangui",
+  "expo": {
+    "name": "Sortir à Bangui",
+    "slug": "sortir-a-bangui"
+  }
 }
