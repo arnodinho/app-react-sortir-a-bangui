@@ -593,7 +593,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ayanga.sortirabangui;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ayanga.sortir-a-bangui";
 				PRODUCT_NAME = SortirABangui;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
@@ -627,7 +627,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ayanga.sortirabangui;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ayanga.sortir-a-bangui";
 				PRODUCT_NAME = SortirABangui;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
