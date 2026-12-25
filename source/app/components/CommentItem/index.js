@@ -1,15 +1,17 @@
 import React from 'react';
-import {View} from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
+import {useTranslation} from 'react-i18next';
 import {Images, BaseColor, useTheme} from '@config';
-import {Text, Image, StarRating} from '@components';
+import {Text, Image, StarRating, Icon} from '@components';
 import PropTypes from 'prop-types';
 import styles from './styles';
 
 export default function CommentItem(props) {
   props = {...CommentItem.defaultProps, ...props};
   const {colors} = useTheme();
+  const {t} = useTranslation();
   const cardColor = colors.card;
-  const {style, image, name, rate, date, comment} = props;
+  const {style, image, name, rate, date, comment, onReport} = props;
   return (
     <View style={[styles.contain, {backgroundColor: cardColor}, style]}>
       <View style={styles.starRow}>
@@ -40,6 +42,18 @@ export default function CommentItem(props) {
       <Text body2 grayColor>
         {comment}
       </Text>
+      {onReport && (
+        <TouchableOpacity
+          accessibilityRole="button"
+          hitSlop={8}
+          style={styles.report}
+          onPress={onReport}>
+          <Icon name="flag" size={12} color={BaseColor.grayColor} />
+          <Text caption1 grayColor style={styles.reportText}>
+            {t('report')}
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
@@ -51,6 +65,7 @@ CommentItem.propTypes = {
   rate: PropTypes.number,
   date: PropTypes.string,
   comment: PropTypes.string,
+  onReport: PropTypes.func,
 };
 
 CommentItem.defaultProps = {

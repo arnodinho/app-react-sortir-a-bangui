@@ -37,7 +37,15 @@ WordPress-backed listing/booking app, based on the "Listar" PassionUI template, 
   `_like_post` + post meta `_wishlist_count`) — Listar's `wishlist` flag on places and
   sab-popular.php keep working. Every removal/reset (ours and Listar's `wishlist/remove|reset`,
   still used by app ≤ 2.1.0) is logged to the PHP error log as `[sab-favorites] … user=<id>` —
-  grep it when a user's favorites "disappear". The Listar plugin itself won't be updated anymore
+  grep it when a user's favorites "disappear". `mu-plugins/sab-moderation.php` = reporting and
+  blocking (App Store guideline 1.2): `sab/v1/reports` (events/comments → private post type
+  `sab_report`, menu "Signalements" in wp-admin, + e-mail to the admin; nothing is hidden
+  automatically) and `sab/v1/blocks` (usermeta `_sab_blocked_user`; blocked users' comments and
+  events are removed from the API responses of the blocker only). It also strips the authors' e-mail,
+  IP and user agent from the public `listar/v1/comments` (Listar returns them raw). In the app: `utils/useReport.js`
+  → `Report` screen, and `BlockedUsers` (Profile); the `moderation` reducer only hides content
+  already loaded. Report reasons are listed in both the plugin and `screens/Report`: keep in sync.
+  The Listar plugin itself won't be updated anymore
   (too many local changes). `mu-plugins/sab-popular.php` adds `data.popular` to
   `listar/v1/home/init` (via `rest_post_dispatch`, Listar untouched): top 5 places by interactions
   = approved comments (`posts.comment_count`) + favorites (usermeta `_like_post`), topped up with
@@ -279,6 +287,11 @@ things that fell out of that migration and aren't obvious from reading the code 
 - **Signing continuity**: the same Play Store signing key (`android/sab-keystore`) and the same
   Firebase configs (`google-services.json`, `GoogleService-Info.plist`) carried over unchanged —
   this is still the same shipped app (`com.ayanga.sortirabangui`), not a new one.
+- **iOS releases** go through EAS Build (`source/eas.json`, Xcode 26 on Expo's Macs; the iOS bundle ID
+  is `com.ayanga.sortir-a-bangui`, NOT the Android one). From `source/`:
+  `npx eas-cli@latest build --platform ios --profile production`, then `submit --platform ios --latest`.
+  Bump `CURRENT_PROJECT_VERSION` for every upload. The root `.easignore` replaces every `.gitignore`
+  for the upload: keep it in sync (it includes the git-ignored `GoogleService-Info.plist`).
 - `npm run setup` (the old nuke-and-reinstall script) doesn't exist anymore — use
   `npm ci --legacy-peer-deps` (see Commands above) for a clean reinstall instead.
 

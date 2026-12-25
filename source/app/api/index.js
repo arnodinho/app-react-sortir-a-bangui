@@ -32,6 +32,10 @@ const endPoints = {
   deleteAccount: 'index.php/wp-json/sab/v1/account/delete',
   // Agenda, served by wordpress/mu-plugins/sab-events.php.
   events: 'index.php/wp-json/sab/v1/events',
+  // Reports and blocks, served by wordpress/mu-plugins/sab-moderation.php.
+  reports: 'index.php/wp-json/sab/v1/reports',
+  blocks: 'index.php/wp-json/sab/v1/blocks',
+  removeBlock: 'index.php/wp-json/sab/v1/blocks/remove',
 };
 
 export const fetchLogin = params => {
@@ -206,4 +210,22 @@ export const getEventDetail = id => {
  */
 export const createEvent = params => {
   return network.post(endPoints.events, {params});
+};
+
+/** params: {type: 'event'|'comment', id, reason, details} */
+export const reportContent = params => {
+  return network.post(endPoints.reports, {params});
+};
+
+/** Resolves to {success, data: [{id, name}]}. */
+export const getBlockedUsers = () => {
+  return network.get(endPoints.blocks, {});
+};
+
+export const blockUser = userId => {
+  return network.post(endPoints.blocks, {params: {user_id: userId}});
+};
+
+export const unblockUser = userId => {
+  return network.post(endPoints.removeBlock, {params: {user_id: userId}});
 };

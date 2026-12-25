@@ -42,7 +42,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Sortir à Bangui accède à vos photos pour choisir votre photo de profil ou les photos d'un établissement que vous ajoutez.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Sortir à Bangui utilise votre position pour afficher les lieux proches de vous.</string>
+	<string>Sert uniquement à afficher votre position sur la carte. L'application ne la collecte pas.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIBackgroundModes</key>

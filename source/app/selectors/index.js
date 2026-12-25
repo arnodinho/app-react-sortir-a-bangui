@@ -13,3 +13,5 @@ export const listSelect = state => state.list;
 export const searchSelect = state => state.search;
 
 export const settingSelect = state => state.config?.setting;
+
+export const blockedIdsSelect = state => state.moderation.blockedIds;

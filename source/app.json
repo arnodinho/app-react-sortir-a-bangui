@@ -3,6 +3,11 @@
   "displayName": "SortirABangui",
   "expo": {
     "name": "Sortir à Bangui",
-    "slug": "sortir-a-bangui"
+    "slug": "sortir-a-bangui",
+    "extra": {
+      "eas": {
+        "projectId": "6477af67-d055-40b4-b985-d60617490b98"
+      }
+    }
   }
 }
