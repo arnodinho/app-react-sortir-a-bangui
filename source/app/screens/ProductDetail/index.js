@@ -629,7 +629,7 @@ export default function ProductDetail({navigation, route}) {
                 paddingVertical: 20,
               }}>
               <MapView
-                provider={PROVIDER_GOOGLE}
+                provider={Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined}
                 style={styles.map}
                 region={{
                   ...coordinate,

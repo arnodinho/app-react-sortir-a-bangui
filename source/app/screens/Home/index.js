@@ -7,6 +7,7 @@ import {
   FlatList,
   Dimensions,
   Alert,
+  useWindowDimensions,
 } from 'react-native';
 import {
   Placeholder,
@@ -36,6 +37,8 @@ import {useTranslation} from 'react-i18next';
 import {FilterModel} from '@models';
 import {trackAddPlaceClick, trackAddPlaceLoginPrompt} from '@services/analytics';
 
+const TABLET_MIN_WIDTH = 600;
+
 export default function Home({navigation}) {
   const deltaY = useRef(new Animated.Value(0)).current;
   const {colors} = useTheme();
@@ -45,7 +48,15 @@ export default function Home({navigation}) {
   const home = useSelector(homeSelect);
   const user = useSelector(userSelect);
   const [heightHeader, setHeightHeader] = useState(Utils.heightHeader());
-  const heightImageBanner = Utils.scaleWithPixel(180);
+  const {width: windowWidth, height: windowHeight} = useWindowDimensions();
+  // Phones: fixed height. Tablets: follow the width, or the banner (a logo)
+  // would be cropped at the top and bottom; capped for landscape.
+  const heightImageBanner =
+    windowWidth >= TABLET_MIN_WIDTH && windowHeight >= TABLET_MIN_WIDTH
+      ? Math.min(windowWidth * 0.45, windowHeight * 0.5)
+      : Utils.scaleWithPixel(180);
+  // Scroll distance over which the banner collapses into the header.
+  const collapseDistance = (heightImageBanner * 110) / 180;
   const marginTopBanner = heightImageBanner - heightHeader + 10;
   const bannerPagerRef = useRef(null);
   const [bannerIndex, setBannerIndex] = useState(0);
@@ -102,13 +113,15 @@ export default function Home({navigation}) {
               </View>
             ))}
           </PagerView>
-          <PaginationDots
-            style={styles.contentPage}
-            count={home.sliders.length}
-            activeIndex={bannerIndex}
-            dotStyle={{backgroundColor: colors.text}}
-            activeDotColor={colors.primary}
-          />
+          {home.sliders.length > 1 && (
+            <PaginationDots
+              style={styles.contentPage}
+              count={home.sliders.length}
+              activeIndex={bannerIndex}
+              dotStyle={{backgroundColor: colors.text}}
+              activeDotColor={colors.primary}
+            />
+          )}
         </View>
       );
     }
@@ -433,11 +446,7 @@ export default function Home({navigation}) {
           styles.imageBackground,
           {
             height: deltaY.interpolate({
-              inputRange: [
-                0,
-                Utils.scaleWithPixel(110),
-                Utils.scaleWithPixel(110),
-              ],
+              inputRange: [0, collapseDistance, collapseDistance],
               outputRange: [heightImageBanner, heightHeader, 0],
             }),
           },
