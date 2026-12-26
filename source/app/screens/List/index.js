@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   Platform,
 } from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import MapView, {PROVIDER_GOOGLE, Marker} from 'react-native-maps';
 import {BaseStyle, BaseColor, useTheme} from '@config';
 import {Carousel} from 'react-native-reanimated-carousel';
@@ -57,6 +58,7 @@ export default function List({navigation, route}) {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [modeView, setModeView] = useState(setting.mode);
+  const insets = useSafeAreaInsets();
   const [mapView, setMapView] = useState(false);
   const [region, setRegion] = useState({
     latitude: 0.0,
@@ -900,7 +902,8 @@ export default function List({navigation, route}) {
             );
           })}
         </MapView>
-        <View style={{position: 'absolute', bottom: 0}}>
+        {/* Above the system bar (gesture bar, buttons or tablet taskbar). */}
+        <View style={{position: 'absolute', bottom: insets.bottom}}>
           <Carousel
             ref={sliderRef}
             data={screen?.list ?? []}
